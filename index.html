@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenavo Lorem Ipsum - Générateur de faux texte breton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Spectral:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1714;
+      --ink-light: #4a4440;
+      --paper: #f5f0e8;
+      --paper-warm: #ede7d8;
+      --accent: #7a3b1e;
+      --rule: #c8bfaa;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.5;
+    }
+
+    header {
+      border-bottom: 1px solid var(--rule);
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+
+    .site-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .site-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .tagline {
+      font-family: 'Spectral', serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-top: 0.6rem;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+    }
+
+    .intro {
+      font-size: 1rem;
+      color: var(--ink-light);
+      line-height: 1.8;
+      border-left: 2px solid var(--accent);
+      padding-left: 1.5rem;
+      margin-bottom: 3rem;
+      font-style: italic;
+    }
+
+    .controls {
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      padding: 2rem 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    label {
+      font-family: 'Spectral', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    select {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      padding: 0.4rem 2rem 0.4rem 0.8rem;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a4440'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.7rem center;
+      cursor: pointer;
+    }
+
+    select:focus { outline: 1px solid var(--accent); }
+
+    .btn-generate {
+      background: var(--accent);
+      color: var(--paper);
+      border: none;
+      font-family: 'Spectral', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.7rem 2rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-left: auto;
+    }
+
+    .btn-generate:hover { background: #5c2c16; }
+    .btn-generate:active { transform: scale(0.98); }
+
+    .output-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .output-title {
+      font-family: 'Spectral', serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .btn-copy {
+      background: none;
+      border: 1px solid var(--rule);
+      color: var(--ink-light);
+      font-family: 'Spectral', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-copy {
+      background: none;
+      border: 1px solid var(--rule);
+      color: var(--ink-light);
+      font-family: 'Spectral', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-copy.copied { color: #3a7a3e; border-color: #3a7a3e; }
+
+    .btn-copy-main {
+      display: block;
+      width: 100%;
+      margin-top: 2.5rem;
+      background: var(--ink);
+      border: none;
+      color: var(--paper);
+      font-family: 'Spectral', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-copy-main:hover { background: var(--accent); }
+    .btn-copy-main.copied { background: #3a7a3e; }
+
+    #output { min-height: 200px; }
+
+    #output p {
+      margin-bottom: 1.5em;
+      text-align: justify;
+      hyphens: auto;
+      color: var(--ink);
+      animation: fadeIn 0.4s ease both;
+    }
+
+    #output p:last-child { margin-bottom: 0; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 3rem 0;
+    }
+
+@media (max-width: 540px) {
+      .site-title { font-size: 2rem; }
+      .controls { padding: 1.5rem; }
+      .btn-generate { margin-left: 0; width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="site-title">Kenavo <em>Lorem Ipsum</em></div>
+  <div class="tagline">Générateur de faux texte breton</div>
+</header>
+
+<main>
+  <p class="intro">
+    Kenavo Lorem Ipsum génère du faux texte en breton, à la manière du Lorem Ipsum en latin. Les paragraphes sont extraits de la Déclaration universelle des droits de l'homme traduite en breton.
+  </p>
+
+  <div class="controls">
+    <div class="controls-row">
+      <div class="control-group">
+        <label for="count">Nombre de paragraphes</label>
+        <select id="count">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+      <button class="btn-generate" onclick="generate()">Générer</button>
+    </div>
+  </div>
+
+  <div id="output-section" style="display:none">
+    <div class="output-header">
+      <span class="output-title">Texte</span>
+      <button class="btn-copy" onclick="copyText()">Copier</button>
+    </div>
+    <div id="output"></div>
+    <button class="btn-copy-main" onclick="copyText()">Copier</button>
+  </div>
+
+</main>
+
+
+
+<script>
+// 10 paragraphs from the Breton translation of the Universal Declaration of Human Rights.
+// Verbatim from the source file. Order is preserved; selecting N returns the first N.
+const paragraphs = [
+  "Ganet e vez an holl dud dieub ha kevatal a-fet gwirioù, ha chom a reont evel-se. An diforc'hioù sokial ne c'hallont bezañ diazezet nemet war ar mad boutin. Pal kement kevredigezh politikel a zo gwareziñ gwirioù naturel ha didreuzkasus an den. Ar gwirioù-se eo an dieubidigezh, ar berc'henniezh, ar surentez, hag an enebiezh ouzh an gwaskerezh. Pennaenn an holl veurvroadelezh a zo er vroad hec'h-unan, en he c'hreiz. Aozadur ebet, den ebet, n'hall implijout galloud ebet na zeu ket splann dioutañ.",
+
+  "Ar frankiz eo ar galloud d'ober kement tra na ra droug da zen ebet : evel-se, implij gwirioù naturel pep den n'en deus bevenn ebet estreget ar re a warant e c'hallo izili all ar gevredigezh kaout ar memes gwirioù. Ar bevennoù-se ne c'hallont bezañ termenet nemet gant al lezenn. Gant al lezenn hepken eo gwir difenn an oberoù a zo noazus d'ar gevredigezh. Kement tra n'eo ket difennet gant al lezenn a c'hall ket bezañ miret outañ, ha den ebet ne c'hall bezañ rediet d'ober ar pezh ne c'hourc'hemenn ket.",
+
+  "Al lezenn eo eztaoladur ar youl hollek. An holl geodedourien o deus ar gwir da gemer perzh, ent-personel pe dre o dileuridi, en he stummadur. Rankout a ra bezañ heñvel evit an holl, pe e warez pe e kastiz. Dre ma'z eo kevatal an holl geodedourien dirak al lezenn, int dereat en un doare kevatal evit an holl enorioù, kargoù ha postoù foran, hervez o barregezh, ha hep diforc'h ebet estreget hini o vertuzioù hag o donezonoù.",
+
+  "Den ebet ne c'hall bezañ tamallet, harzet pe dalc'het nemet en degouezhioù termenet gant al lezenn, hag hervez an argerzhioù resisaet ganti. Ar re a c'houlenn, a embann, a seven pe a laka da vezañ sevenet urzhioù dispiz a rank bezañ kastizet; met kement keodedour a zo galvet pe paket hervez al lezenn a rank sentout diouzhtu: kablus eo eus un torfed ma stourm.",
+
+  "Al lezenn ne vo nemet ar c'hastizoù a zo strizh ha splann ret, ha den ebet ne c'hall bezañ kastizet nemet diwar ul lezenn savet ha embannet a-raok an torfed, hag arveret en un doare lezennel.",
+
+  "Dre ma vez lakaet an den da vezañ didamall betek ma vo disklêriet kablus, ma vez barnet ez eo ret e harzellañ, e rank kement garvder n'eo ket ret evit e surentez bezañ kastizet start gant al lezenn.",
+
+  "Den ebet ne vo heskinet abalamour d'e vennozhioù, zoken re relijiel, gant ma ne virfe ket o eztaol an urzh foran termenet gant al lezenn. Kehentiñ frank ar soñjoù hag ar mennozhioù zo unan eus gwirioù priziusañ an den : pep keodedour a c'hall neuze komz, skrivañ ha moullañ frank, en ur vezañ dalc'het kiriek eus gwallimplij ar frankiz-se en degouezhioù termenet gant al lezenn.",
+
+  "Gwarez gwirioù an den ha gwirioù keodedel a c'houlenn un nerzh foran : an nerzh-se a zo savet neuze evit mad an holl, ha n'eo ket evit splet prevez ar re a zo fiziet enno. Evit derc'hel an nerzh foran, hag evit ar mizoù melestradurel, ez eo ret-holl ur skodenn voutin : rankout a ra bezañ dasparzhet ingal etre an holl geodedourien, diouzh o doareoù.",
+
+  "An holl geodedourien o deus ar gwir da wiriañ, war-eeun pe dre o dileuridi, ezhomm an degasadenn foran, da asantiñ outi a-youl-vat, da evezhiañ an implij a vez graet anezhi, ha da dermeniñ he feadra, he diazez, he dastum hag he padelezh. Ar gevredigezh he deus ar gwir da c'houlenn kontoù digant kement kargad foran a vefe evit e velestradurezh.",
+
+  "Forzh pe gevredigezh ma n'eo ket gwarantet ar gwirioù, na staliet disparti ar galloudoù, n'he deus Bonreizh ebet. Dre ma'z eo ar berc'henniezh ur gwir divrec'hus ha sakr, n'hall den ebet bezañ dioueriet diouti, nemet pa c'houlenn splann an ezhomm foran, staliet ent-lezennel, ha gant ma vo un digoll reizh ha rak-kent."
+];
+
+function generate() {
+  const count = parseInt(document.getElementById('count').value);
+  const output = document.getElementById('output');
+  const section = document.getElementById('output-section');
+
+  output.innerHTML = '';
+  document.querySelectorAll('.btn-copy, .btn-copy-main').forEach(b => {
+    b.textContent = 'Copier';
+    b.classList.remove('copied');
+  });
+
+  paragraphs.slice(0, count).forEach((text, i) => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    p.style.animationDelay = `${i * 70}ms`;
+    output.appendChild(p);
+  });
+
+  section.style.display = 'block';
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyText() {
+  const paras = document.querySelectorAll('#output p');
+  const text = Array.from(paras).map(p => p.textContent).join('\n\n');
+
+  function markCopied() {
+    document.querySelectorAll('.btn-copy, .btn-copy-main').forEach(b => {
+      b.textContent = 'Copié !';
+      b.classList.add('copied');
+    });
+    setTimeout(() => {
+      document.querySelectorAll('.btn-copy, .btn-copy-main').forEach(b => {
+        b.textContent = 'Copier';
+        b.classList.remove('copied');
+      });
+    }, 2000);
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+  } else {
+    fallbackCopy(text, markCopied);
+  }
+}
+
+function fallbackCopy(text, callback) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); callback(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
