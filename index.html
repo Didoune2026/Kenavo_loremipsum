@@ -41,6 +41,29 @@
       border-bottom: 1px solid var(--rule);
       padding: 3rem 0 2rem;
       text-align: center;
+      position: relative;
+    }
+
+    .back-link {
+      position: absolute;
+      top: 1.2rem;
+      left: 1.5rem;
+      font-family: 'Spectral', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--ink-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--accent); }
+
+    .back-link::before {
+      content: '←';
+      font-style: normal;
     }
 
     .site-title {
@@ -238,6 +261,7 @@
 <body>
 
 <header>
+  <a class="back-link" href="https://didoune.com">Didoune.com</a>
   <div class="site-title">Kenavo <em>Lorem Ipsum</em></div>
   <div class="tagline">Générateur de faux texte breton</div>
 </header>
